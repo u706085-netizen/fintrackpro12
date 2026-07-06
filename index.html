@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <script src="theme-init.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FinTrack Pro - Smart Personal Finance for Everyone. Website manajemen keuangan pribadi premium untuk melacak pengeluaran, mengatur budget, target tabungan, dan rekomendasi otomatis AI.">
+  
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="FinTrack Pro - Smart Personal Finance for Everyone">
+  <meta property="og:description" content="Manajemen keuangan pribadi modern dengan AI Insight, pelacakan budget otomatis, dan visualisasi cash flow premium.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fintrackpro.com">
+  <meta property="og:image" content="https://fintrackpro.com/assets/images/og-preview.jpg">
+
+  <!-- Twitter Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FinTrack Pro - Smart Personal Finance">
+  <meta name="twitter:description" content="Lacak pengeluaran, capai target tabungan, dan dapatkan insight keuangan cerdas dengan FinTrack Pro.">
+
+  <title>FinTrack Pro | Smart Personal Finance for Everyone</title>
+  
+  <link rel="stylesheet" href="reset.css">
+  <link rel="stylesheet" href="variables.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="animation.css">
+  <link rel="stylesheet" href="darkmode.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="landing.css">
+  
+  <!-- RemixIcon for modern vector icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+  <!-- Landing Header -->
+  <header class="landing-header">
+    <a href="index.html" class="landing-header__logo" aria-label="FinTrack Pro home">
+      <div class="landing-header__logo-icon"><i class="fa-solid fa-wallet"></i></div>
+      <span class="landing-header__logo-text">FinTrack Pro</span>
+    </a>
+
+    <nav class="landing-header__nav">
+      <a href="#about" class="landing-header__nav-link">Tentang</a>
+      <a href="#features" class="landing-header__nav-link">Fitur</a>
+      <a href="#preview" class="landing-header__nav-link">Preview</a>
+      <a href="#faq" class="landing-header__nav-link">FAQ</a>
+      <a href="#contact" class="landing-header__nav-link">Kontak</a>
+    </nav>
+
+    <div class="landing-header__actions">
+      <a href="login.html" class="btn btn--outline btn--sm">Masuk</a>
+      <a href="register.html" class="btn btn--primary btn--sm">Mulai Sekarang</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero fade-in">
+      <div class="container hero__layout">
+        <div class="hero__content">
+          <span class="hero__badge"><i class="fa-solid fa-bolt"></i> Kecerdasan finansial premium untuk kehidupan modern</span>
+          <h1 class="hero__title">Keuangan pribadi yang cerdas <span>tetap terasa mudah</span></h1>
+          <p class="hero__description">
+            Catat setiap transaksi, prediksi masa depan Anda, dan buat keputusan dengan lebih percaya diri lewat insight finansial yang simpel namun kuat.
+          </p>
+
+          <div class="hero__btns">
+            <a href="register.html" class="btn btn--primary btn--lg">Mulai Gratis</a>
+            <a href="#preview" class="btn btn--outline btn--lg">Lihat Aplikasinya</a>
+          </div>
+
+          <div class="hero__stats-row">
+            <div class="hero__stat-pill"><strong>4.9/5</strong><span>Dinilai pengguna</span></div>
+            <div class="hero__stat-pill"><strong>24/7</strong><span>Insight pintar</span></div>
+            <div class="hero__stat-pill"><strong>100%</strong><span>Privat dan aman</span></div>
+          </div>
+        </div>
+
+        <div class="hero__panel card card--glass fade-in">
+          <div class="hero__panel-top">
+            <div class="hero__panel-dot"></div>
+            <div class="hero__panel-dot"></div>
+            <div class="hero__panel-dot"></div>
+            <span>app.fintrackpro.com/dashboard</span>
+          </div>
+          <div class="hero__panel-body">
+            <div class="hero__panel-sidebar">
+              <div class="hero__panel-nav active"><i class="fa-solid fa-chart-line"></i></div>
+              <div class="hero__panel-nav"><i class="fa-solid fa-wallet"></i></div>
+              <div class="hero__panel-nav"><i class="fa-solid fa-bullseye"></i></div>
+            </div>
+            <div class="hero__panel-main">
+              <div class="hero__panel-metrics">
+                <div class="hero__panel-card hero__panel-card--success">
+                  <span>Total Saldo</span>
+                  <strong>Rp 18,350,000</strong>
+                </div>
+                <div class="hero__panel-card hero__panel-card--primary">
+                  <span>Pemasukan Bulanan</span>
+                  <strong>Rp 22,000,000</strong>
+                </div>
+                <div class="hero__panel-card hero__panel-card--danger">
+                  <span>Pengeluaran Bulanan</span>
+                  <strong>Rp 3,650,000</strong>
+                </div>
+              </div>
+              <div class="hero__panel-chart">
+                <div class="hero__panel-chart-bar"></div>
+                <div class="hero__panel-chart-bar"></div>
+                <div class="hero__panel-chart-bar"></div>
+                <div class="hero__panel-chart-bar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section section--bg" id="features">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__subtitle">Fitur Unggulan</span>
+          <h2 class="section__title">Kenapa mengelola uang terasa lebih baik dengan FinTrack Pro</h2>
+          <p>Setiap fitur dirancang agar budgeting, forecasting, dan menabung terasa lebih jelas, tenang, dan sangat berguna.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="card feature-card fade-in">
+            <div class="feature-card__icon"><i class="fa-solid fa-wallet"></i></div>
+            <h3 class="card__title">Pelacakan transaksi real-time</h3>
+            <p>Tambah, ubah, dan atur pemasukan serta pengeluaran secara instan tanpa proses yang rumit.</p>
+          </div>
+
+          <div class="card feature-card fade-in">
+            <div class="feature-card__icon"><i class="fa-solid fa-chart-pie"></i></div>
+            <h3 class="card__title">Analitik arus kas</h3>
+            <p>Lihat pola pengeluaran, tren kategori, dan pergerakan bulanan lewat grafik yang elegan dan mudah dipahami.</p>
+          </div>
+
+          <div class="card feature-card fade-in">
+            <div class="feature-card__icon"><i class="fa-solid fa-brain"></i></div>
+            <h3 class="card__title">Panduan berbasis AI</h3>
+            <p>Dapatkan saran cerdas yang membantu memperbaiki kebiasaan finansial dan mengurangi pemborosan yang tidak perlu.</p>
+          </div>
+
+          <div class="card feature-card fade-in">
+            <div class="feature-card__icon"><i class="fa-solid fa-piggy-bank"></i></div>
+            <h3 class="card__title">Target tabungan dinamis</h3>
+            <p>Atur target untuk impian dan pencapaian penting, sementara perkembangan Anda terus terupdate dari arus kas yang sehat.</p>
+          </div>
+
+          <div class="card feature-card fade-in">
+            <div class="feature-card__icon"><i class="fa-solid fa-moon"></i></div>
+            <h3 class="card__title">Mode gelap premium</h3>
+            <p>Beralih tema dengan mulus dan simpan preferensi visual Anda secara lokal untuk setiap kunjungan.</p>
+          </div>
+
+          <div class="card feature-card fade-in">
+            <div class="feature-card__icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3 class="card__title">Aman dan privat</h3>
+            <p>Riwayat keuangan Anda tetap pribadi di browser Anda dengan penyimpanan lokal dan pendekatan yang fokus pada privasi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="highlights">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__subtitle">Kenapa memilih FinTrack Pro</span>
+          <h2 class="section__title">Pengalaman yang rapi untuk mereka yang ingin jelas, percaya diri, dan terkontrol.</h2>
+          <p>Mulai dari pengeluaran harian hingga perencanaan masa depan, setiap bagian pengalaman dirancang terasa mudah dan premium.</p>
+        </div>
+
+        <div class="highlights-grid">
+          <article class="card highlight-card fade-in">
+            <div class="feature-card__icon"><i class="fa-solid fa-user-shield"></i></div>
+            <h3 class="card__title">Fitur yang terpercaya</h3>
+            <p>Bangun kepercayaan pada sistem keuangan Anda dengan pelacakan yang andal, ringkasan yang jelas, dan laporan modern.</p>
+          </article>
+          <article class="card highlight-card fade-in">
+            <div class="feature-card__icon"><i class="fa-solid fa-lock"></i></div>
+            <h3 class="card__title">Keamanan & privasi</h3>
+            <p>Data Anda tetap aman dan tersimpan lokal, sehingga Anda bisa mengelola keuangan pribadi tanpa paparan yang tidak perlu.</p>
+          </article>
+          <article class="card highlight-card fade-in">
+            <div class="feature-card__icon"><i class="fa-solid fa-lightbulb"></i></div>
+            <h3 class="card__title">Interaksi mikro yang elegan</h3>
+            <p>Animasi yang dipikirkan matang, jarak yang rapi, dan feedback halus membuat setiap interaksi terasa intuitif dan premium.</p>
+          </article>
+        </div>
+
+        <div class="stats-row fade-in">
+          <div class="stat-card"><strong>12k+</strong><span>Pengguna aktif bulanan</span></div>
+          <div class="stat-card"><strong>96%</strong><span>Tingkat retensi</span></div>
+          <div class="stat-card"><strong>4.9/5</strong><span>Kepuasan rata-rata</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="section">
+      <div class="container">
+        <div class="benefits-split">
+          <div class="benefits-content fade-in">
+            <span class="section__subtitle">Dirancang untuk kehidupan nyata</span>
+            <h2 class="section__title">Cara yang lebih cerdas untuk mengelola uang di setiap tahap kehidupan.</h2>
+            <p>Baik Anda pelajar, profesional, atau pebisnis, FinTrack Pro membantu mengubah kebiasaan finansial menjadi kemajuan yang berkelanjutan.</p>
+
+            <div class="benefit-item">
+              <div class="benefit-item__check"><i class="fa-solid fa-circle-check"></i></div>
+              <div>
+                <h4 class="benefit-item__title">Pelajar & mahasiswa</h4>
+                <p>Jaga pengeluaran mingguan tetap terlihat, bangun kebiasaan menabung sejak dini, dan hindari utang yang tidak perlu.</p>
+              </div>
+            </div>
+
+            <div class="benefit-item">
+              <div class="benefit-item__check"><i class="fa-solid fa-circle-check"></i></div>
+              <div>
+                <h4 class="benefit-item__title">Profesional & freelancer</h4>
+                <p>Lacak pendapatan bulanan, rencanakan arus kas yang tidak selalu stabil, dan lindungi tabungan Anda dengan lebih percaya diri.</p>
+              </div>
+            </div>
+
+            <div class="benefit-item">
+              <div class="benefit-item__check"><i class="fa-solid fa-circle-check"></i></div>
+              <div>
+                <h4 class="benefit-item__title">Pemilik usaha kecil</h4>
+                <p>Pisahkan pengeluaran pribadi dari operasional usaha dan kurangi kebingungan dalam perencanaan keuangan Anda.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="benefits-visual fade-in">
+            <div class="benefits-panel">
+              <div class="benefits-panel__top">
+                <span class="badge badge--warning">Healthy</span>
+                <span class="badge badge--success">Growing</span>
+              </div>
+              <h3>Insight keuangan hari ini</h3>
+              <p>Pengeluaran Anda di kategori kebutuhan pokok sedang melebihi batas yang disarankan bulan ini. Sedikit penyesuaian bisa memperkuat momentum tabungan Anda.</p>
+              <div class="benefits-panel__note">
+                <strong>Jadikan setiap keputusan finansial lebih terarah.</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preview/Interactive Demonstration Sections -->
+    <section class="section section--bg" id="preview">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__subtitle">Preview Langsung</span>
+          <h2 class="section__title">Jelajahi workspace finansial premium</h2>
+          <p>Lihat bagaimana FinTrack Pro mengubah transaksi mentah menjadi pengalaman yang bersih, modern, dan mudah ditindaklanjuti.</p>
+        </div>
+
+        <div class="preview-tabs">
+          <button class="preview-tab-btn active" data-pane="pane-dashboard">Dashboard Utama</button>
+          <button class="preview-tab-btn" data-pane="pane-analytics">Analitik Keuangan</button>
+          <button class="preview-tab-btn" data-pane="pane-ai">Insight AI Advisor</button>
+        </div>
+
+        <div class="preview-display fade-in">
+          <div class="preview-display__pane active" id="pane-dashboard">
+            <div class="preview-screen">
+              <div class="preview-screen__topbar">
+                <div>
+                  <p class="preview-screen__eyebrow">Dashboard Utama</p>
+                  <h4>Semua yang Anda butuhkan dalam satu dashboard yang cerdas.</h4>
+                </div>
+                <span class="badge badge--success">Sangat Baik</span>
+              </div>
+              <div class="preview-dashboard-grid">
+                <div class="preview-dashboard-card preview-dashboard-card--accent">
+                  <span>Total Saldo</span>
+                  <strong>Rp 18.350.000</strong>
+                </div>
+                <div class="preview-dashboard-card preview-dashboard-card--primary">
+                  <span>Pemasukan Bulanan</span>
+                  <strong>Rp 22.000.000</strong>
+                </div>
+                <div class="preview-dashboard-card preview-dashboard-card--danger">
+                  <span>Pengeluaran Bulanan</span>
+                  <strong>Rp 3.650.000</strong>
+                </div>
+                <div class="preview-dashboard-card preview-dashboard-card--soft">
+                  <span>Progress Tabungan</span>
+                  <strong>82%</strong>
+                </div>
+              </div>
+              <div class="preview-dashboard-footer">
+                <div class="preview-dashboard-list">
+                  <span class="preview-dashboard-list__title">Aksi Cepat</span>
+                  <ul>
+                    <li><i class="fa-solid fa-arrow-trend-up"></i> Tinjau arus kas</li>
+                    <li><i class="fa-solid fa-bullseye"></i> Perbarui target tabungan</li>
+                    <li><i class="fa-solid fa-brain"></i> Tanya AI untuk saran</li>
+                  </ul>
+                </div>
+                <div class="preview-dashboard-list">
+                  <span class="preview-dashboard-list__title">Transaksi Terbaru</span>
+                  <ul>
+                    <li><i class="fa-solid fa-circle-check"></i> Gaji diterima</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Update belanja kebutuhan</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Langganan dibayar</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-display__pane" id="pane-analytics">
+            <div class="preview-screen preview-screen--analytics">
+              <div class="preview-screen__topbar">
+                <div>
+                  <p class="preview-screen__eyebrow">Analitik Keuangan</p>
+                  <h4>Pahami setiap keputusan finansial lewat analitik kuat dan visualisasi cerdas.</h4>
+                </div>
+                <span class="badge badge--primary">Stabil</span>
+              </div>
+              <div class="analytics-grid">
+                <div class="analytics-card">
+                  <i class="fa-solid fa-chart-line"></i>
+                  <span>Skor Kesehatan Keuangan</span>
+                  <strong>92 / 100</strong>
+                </div>
+                <div class="analytics-card">
+                  <i class="fa-solid fa-chart-column"></i>
+                  <span>Pemasukan vs Pengeluaran Bulanan</span>
+                  <strong>+Rp 18,5 jt / -Rp 3,6 jt</strong>
+                </div>
+                <div class="analytics-card">
+                  <i class="fa-solid fa-chart-pie"></i>
+                  <span>Kategori Pengeluaran Terbesar</span>
+                  <strong>Tempat Tinggal</strong>
+                </div>
+                <div class="analytics-card">
+                  <i class="fa-solid fa-piggy-bank"></i>
+                  <span>Rasio Menabung</span>
+                  <strong>35%</strong>
+                </div>
+                <div class="analytics-card">
+                  <i class="fa-solid fa-wallet"></i>
+                  <span>Rasio Pengeluaran</span>
+                  <strong>18% dari pendapatan</strong>
+                </div>
+                <div class="analytics-card">
+                  <i class="fa-solid fa-arrow-trend-up"></i>
+                  <span>Arus Kas</span>
+                  <strong>Tren positif</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-display__pane" id="pane-ai">
+            <div class="preview-screen preview-screen--ai">
+              <div class="preview-screen__topbar">
+                <div>
+                  <p class="preview-screen__eyebrow">Insight AI Advisor</p>
+                  <h4>Kecerdasan modern untuk pilihan uang yang lebih cerdas.</h4>
+                </div>
+                <span class="badge badge--info">Berkembang</span>
+              </div>
+              <div class="insight-grid">
+                <div class="insight-card">
+                  <div class="insight-card__icon"><i class="fa-solid fa-brain"></i></div>
+                  <h5>Analisis Keuangan AI</h5>
+                  <p>Analisis pendapatan, pengeluaran, arus kas, kebiasaan belanja, dan kesehatan finansial secara otomatis lewat transaksi yang diproses cerdas.</p>
+                </div>
+                <div class="insight-card">
+                  <div class="insight-card__icon"><i class="fa-solid fa-chart-line"></i></div>
+                  <h5>Prediksi Keuangan Proaktif</h5>
+                  <p>Prediksi saldo akhir bulan, pencapaian target tabungan, tren pengeluaran, dan performa finansial masa depan berdasarkan riwayat transaksi.</p>
+                </div>
+                <div class="insight-card">
+                  <div class="insight-card__icon"><i class="fa-solid fa-lightbulb"></i></div>
+                  <h5>Rekomendasi Personal yang Pintar</h5>
+                  <p>Dapatkan rekomendasi finansial yang disesuaikan, tips optimasi pengeluaran, dan strategi menabung yang sesuai dengan kebiasaan Anda.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__subtitle">FAQ</span>
+          <h2 class="section__title">Pertanyaan yang sering diajukan</h2>
+          <p>Temukan jawaban cepat tentang cara FinTrack Pro bekerja dan bagaimana melindungi data finansial Anda.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-item__header">
+              <span class="faq-item__title">Apakah data finansial saya aman di FinTrack Pro?</span>
+              <i class="fa-solid fa-chevron-down faq-item__icon"></i>
+            </div>
+            <div class="faq-item__body">
+              Ya. FinTrack Pro bekerja secara lokal di browser Anda, menjaga catatan keuangan tetap privat dan aman saat Anda mengelolanya dengan percaya diri.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-item__header">
+              <span class="faq-item__title">Bagaimana fitur target tabungan otomatis bekerja?</span>
+              <i class="fa-solid fa-chevron-down faq-item__icon"></i>
+            </div>
+            <div class="faq-item__body">
+              Anda cukup menentukan nama target, nominal yang ingin dicapai, dan tenggat waktunya. Sistem lalu mengalokasikan surplus yang tersedia secara otomatis dari arus kas yang sehat.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-item__header">
+              <span class="faq-item__title">Apakah saya bisa mengekspor atau memindahkan riwayat transaksi?</span>
+              <i class="fa-solid fa-chevron-down faq-item__icon"></i>
+            </div>
+            <div class="faq-item__body">
+              Tentu. Anda bisa mengunduh seluruh riwayat sebagai file CSV dan membukanya di Excel, Google Sheets, atau alat spreadsheet lainnya.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section section--bg" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-content fade-in">
+            <span class="section__subtitle">Tentang</span>
+            <h2 class="section__title">Tentang FinTrack Pro</h2>
+            <p class="about-subtitle">Pendamping keuangan pribadi yang cerdas</p>
+            <p class="about-copy">Memberdayakan individu untuk mengambil keputusan finansial yang lebih cerdas melalui pengelolaan keuangan yang cerdas, aman, dan berbasis data.</p>
+            <div class="mission-list">
+              <div class="mission-item"><i class="fa-solid fa-bullseye"></i><span>Sederhanakan pengelolaan keuangan pribadi.</span></div>
+              <div class="mission-item"><i class="fa-solid fa-lightbulb"></i><span>Bantu pengguna membangun kebiasaan finansial yang sehat.</span></div>
+              <div class="mission-item"><i class="fa-solid fa-brain"></i><span>Sediakan insight finansial yang cerdas.</span></div>
+              <div class="mission-item"><i class="fa-solid fa-piggy-bank"></i><span>Dongkrak kebiasaan menabung dan membuat anggaran secara konsisten.</span></div>
+              <div class="mission-item"><i class="fa-solid fa-shield-halved"></i><span>Wujudkan pengalaman finansial modern dan aman.</span></div>
+            </div>
+          </div>
+          <div class="about-illustration fade-in">
+            <div class="about-illustration__card">
+              <div class="about-illustration__icon"><i class="fa-solid fa-wallet"></i></div>
+              <h3>Kejelasan finansial dalam satu tempat</h3>
+              <p>Catat, rencanakan, dan berkembang dengan antarmuka yang tenang dan cerdas untuk kehidupan modern.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__subtitle">Kontak</span>
+          <h2 class="section__title">Hubungi tim kami</h2>
+          <p>Punya pertanyaan, ide, atau masukan? Kami sangat ingin mendengarnya.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info fade-in">
+            <div class="contact-card">
+              <div class="contact-card__icon"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <strong>Email resmi</strong>
+                <span>u706085@gmail.com</span>
+              </div>
+            </div>
+
+            <div class="contact-card">
+              <div class="contact-card__icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <strong>Kantor pusat</strong>
+                <span>FinTech Tower, Jakarta, Indonesia</span>
+              </div>
+            </div>
+          </div>
+
+          <article class="card fade-in">
+            <form id="landing-contact-form" action="mailto:u706085@gmail.com" method="POST" enctype="text/plain" novalidate>
+              <div class="form-group">
+                <label for="contact-name" class="form-label">Nama lengkap</label>
+                <input type="text" id="contact-name" class="form-control" placeholder="Nama Anda" required>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-email" class="form-label">Alamat email</label>
+                <input type="email" id="contact-email" class="form-control" placeholder="nama@email.com" required>
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message" class="form-label">Pesan</label>
+                <textarea id="contact-message" class="form-control" rows="4" placeholder="Ceritakan kebutuhan Anda..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn--primary">Kirim Pesan</button>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="cta-container fade-in">
+        <h2>Siap mengendalikan uang Anda?</h2>
+        <p>Bergabunglah dengan ribuan orang yang mengubah tujuan finansial mereka menjadi kenyataan yang tenang dan penuh keyakinan.</p>
+        <a href="register.html" class="btn btn--primary btn--lg">Buat Akun Gratis</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dynamic Footer Custom Element -->
+  <app-footer></app-footer>
+
+  <script src="app.js" type="module"></script>
+  <script src="landing.js" type="module"></script>
+</body>
+</html>

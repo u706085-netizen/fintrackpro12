@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('fintrack_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) { /* ignore */ }
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard FinTrack Pro - Ringkasan keuangan pribadi, skor kesehatan finansial, catatan transaksi terbaru, dan rekomendasi cerdas.">
+  <title data-i18n="pageTitleDashboard">Dashboard | FinTrack Pro</title>
+  
+  <link rel="stylesheet" href="reset.css">
+  <link rel="stylesheet" href="variables.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="sidebar.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="animation.css">
+  <link rel="stylesheet" href="darkmode.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="dashboard.css">
+  
+  <!-- Chart.js and RemixIcon -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.min.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar Area -->
+    <aside class="app-sidebar-area">
+      <app-sidebar></app-sidebar>
+    </aside>
+
+    <!-- Navbar Area -->
+    <header class="app-navbar-area">
+      <app-navbar></app-navbar>
+    </header>
+
+    <!-- Main Dashboard Panel -->
+    <main class="app-main-content">
+      <!-- 1. GREETING HEADER -->
+      <section class="dashboard-header fade-in">
+        <div class="greeting-container">
+          <h1 class="greeting-title" id="user-greeting">Halo, Alex! 👋</h1>
+          <p class="greeting-subtitle" id="greeting-time" data-i18n="dashboardSubtitle">Pantau kesehatan finansial Anda hari ini</p>
+        </div>
+      </section>
+
+      <!-- 2. BALANCE SUMMARY -->
+      <section class="balance-summary fade-in">
+        <div class="balance-main">
+          <div class="balance-label" data-i18n="dashboardBalanceLabel">Saldo Saat Ini</div>
+          <div class="balance-amount" id="total-balance">Rp 0</div>
+          <div class="balance-change" id="balance-change-percent" style="font-size: 0.85rem; color: var(--success); margin-top: 0.5rem;">
+            <i class="ri-arrow-up-line"></i> 12% dari bulan lalu
+          </div>
+        </div>
+        <div class="balance-summary-grid">
+          <div class="balance-stat">
+            <div class="balance-stat__label" data-i18n="dashboardIncomeLabel">Income Bulan Ini</div>
+            <div class="balance-stat__value text-success" id="total-income">Rp 0</div>
+          </div>
+          <div class="balance-stat">
+            <div class="balance-stat__label" data-i18n="dashboardExpenseLabel">Expense Bulan Ini</div>
+            <div class="balance-stat__value text-danger" id="total-expense">Rp 0</div>
+          </div>
+          <div class="balance-stat">
+            <div class="balance-stat__label" data-i18n="dashboardSavingLabel">Saving Bulan Ini</div>
+            <div class="balance-stat__value text-primary" id="total-saving">Rp 0</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. QUICK ACTIONS -->
+      <section class="quick-actions-section fade-in">
+        <h3 class="section-title" data-i18n="dashboardQuickActions">Aksi Cepat</h3>
+        <div class="quick-actions-grid">
+          <button class="quick-action-card" id="btn-quick-expense">
+            <div class="quick-action-icon" style="background-color: rgba(244, 63, 94, 0.1); color: var(--danger);">
+              <i class="ri-arrow-right-up-line"></i>
+            </div>
+            <span class="quick-action-label" data-i18n="dashboardQuickRecordExpense">Pengeluaran</span>
+          </button>
+          <button class="quick-action-card" id="btn-quick-income">
+            <div class="quick-action-icon" style="background-color: rgba(16, 185, 129, 0.1); color: var(--success);">
+              <i class="ri-arrow-left-down-line"></i>
+            </div>
+            <span class="quick-action-label" data-i18n="dashboardQuickRecordIncome">Pemasukan</span>
+          </button>
+          <a href="transaction.html" class="quick-action-card" style="text-decoration: none; color: inherit;">
+            <div class="quick-action-icon" style="background-color: rgba(99, 102, 241, 0.1); color: var(--primary);">
+              <i class="ri-list-check-3"></i>
+            </div>
+            <span class="quick-action-label" data-i18n="dashboardTransactions">Transaksi</span>
+          </a>
+          <a href="saving-target.html" class="quick-action-card" style="text-decoration: none; color: inherit;">
+            <div class="quick-action-icon" style="background-color: rgba(245, 158, 11, 0.1); color: var(--warning);">
+              <i class="ri-hand-coin-line"></i>
+            </div>
+            <span class="quick-action-label" data-i18n="dashboardTarget">Target</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Dashboard Grid: Left (2/3) and Right (1/3) -->
+      <div class="dashboard-main-grid">
+        <!-- LEFT COLUMN -->
+        <div class="dashboard-left">
+          <!-- 4. CASH FLOW CHART -->
+          <section class="card fade-in">
+            <div class="section-header">
+              <div>
+                <h3 class="card__title">Cash Flow</h3>
+                <p class="card__subtitle">Perbandingan Pemasukan vs Pengeluaran</p>
+              </div>
+              <div class="chart-period-toggle">
+                <button class="period-btn active" data-period="7">7 Hari</button>
+                <button class="period-btn" data-period="30">30 Hari</button>
+                <button class="period-btn" data-period="365">12 Bulan</button>
+              </div>
+            </div>
+            <div class="chart-wrapper" style="height: 280px; margin-top: 1.5rem;">
+              <canvas id="cash-flow-chart-canvas"></canvas>
+            </div>
+          </section>
+
+          <!-- 6. SPENDING CATEGORIES -->
+          <section class="card fade-in">
+            <h3 class="card__title">Kategori Pengeluaran Terbesar</h3>
+            <p class="card__subtitle" style="margin-bottom: 1.5rem;">Top 5 kategori belanja Anda</p>
+            <div id="spending-categories-list">
+              <!-- Rendered via JS -->
+            </div>
+          </section>
+
+          <!-- 8. RECENT TRANSACTIONS -->
+          <section class="card fade-in">
+            <div class="section-header mb-lg">
+              <div>
+                <h3 class="card__title" style="margin-bottom: 0;">Transaksi Terbaru</h3>
+                <p class="card__subtitle" style="margin-bottom: 0;">5 transaksi terkini</p>
+              </div>
+              <a href="transaction.html" class="btn btn--outline btn--sm">
+                Lihat Semua <i class="ri-arrow-right-line"></i>
+              </a>
+            </div>
+            <div class="recent-transactions" id="recent-transactions-list">
+              <!-- Rendered via JS -->
+            </div>
+          </section>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div class="dashboard-right">
+          <!-- 5. FINANCIAL HEALTH -->
+          <section class="card fade-in">
+            <h3 class="card__title">Financial Health</h3>
+            <p class="card__subtitle">Skor kesehatan finansial Anda</p>
+            <div class="financial-health-widget">
+              <div class="health-score-circle">
+                <svg viewBox="0 0 120 120" style="width: 100%; height: 100%;">
+                  <circle cx="60" cy="60" r="55" fill="none" stroke="var(--bg-tertiary)" stroke-width="8"/>
+                  <circle id="health-score-ring" cx="60" cy="60" r="55" fill="none" stroke="var(--primary)" stroke-width="8" 
+                    stroke-dasharray="345 345" stroke-linecap="round" stroke-dashoffset="0" 
+                    style="transform: rotate(-90deg); transform-origin: 60px 60px; transition: stroke-dashoffset 0.8s ease;"/>
+                </svg>
+                <div class="health-score-content">
+                  <div class="health-score-number" id="financial-health-score">0</div>
+                  <div class="health-score-label">/100</div>
+                </div>
+              </div>
+              <div class="health-status" id="health-status-section">
+                <div class="health-badge badge--excellent" style="display: none;">
+                  <i class="ri-emotion-happy-line"></i> Excellent
+                </div>
+                <div class="health-badge badge--good" style="display: none;">
+                  <i class="ri-thumb-up-line"></i> Good
+                </div>
+                <div class="health-badge badge--fair" style="display: none;">
+                  <i class="ri-alert-line"></i> Fair
+                </div>
+                <div class="health-badge badge--poor" style="display: none;">
+                  <i class="ri-error-warning-line"></i> Poor
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7. SAVING TARGETS -->
+          <section class="card fade-in">
+            <div class="section-header mb-lg">
+              <h3 class="card__title" style="margin-bottom: 0;">Target Tabungan</h3>
+              <a href="saving-target.html" class="btn btn--outline btn--sm">Kelola</a>
+            </div>
+            <div id="savings-target-summary">
+              <!-- Rendered via JS -->
+            </div>
+          </section>
+
+          <!-- 9. AI INSIGHT PREVIEW -->
+          <section class="card fade-in">
+            <h3 class="card__title">AI Insights</h3>
+            <p class="card__subtitle">Rekomendasi cerdas untuk Anda</p>
+            <div class="ai-insights" id="ai-insights-list">
+              <!-- Rendered via JS -->
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Quick Action Transaction Modal -->
+  <div class="modal-overlay" id="quick-action-modal">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 class="modal__title">Catat Transaksi Cepat</h3>
+        <i class="ri-close-line modal__close" data-close-modal="quick-action-modal"></i>
+      </div>
+      
+      <form id="quick-action-form" novalidate>
+        <div class="modal__body">
+          <!-- Type Select Tabs -->
+          <div class="form-tab-group">
+            <div class="form-tab-btn" data-type="income">Pemasukan</div>
+            <div class="form-tab-btn active--expense" data-type="expense">Pengeluaran</div>
+          </div>
+          <input type="hidden" id="qa-type" value="expense">
+
+          <!-- Nominal -->
+          <div class="form-group">
+            <label for="qa-amount" class="form-label">Nominal (Rupiah)</label>
+            <div class="input-group">
+              <span class="input-group__prefix">Rp</span>
+              <input type="number" id="qa-amount" class="form-control" placeholder="0" min="1" required>
+            </div>
+          </div>
+
+          <!-- Kategori -->
+          <div class="form-group">
+            <label for="qa-category" class="form-label">Kategori</label>
+            <select id="qa-category" class="form-control" required>
+              <option value="" disabled selected>Pilih Kategori</option>
+              <!-- Income Categories -->
+              <option value="Gaji">Gaji (Pemasukan)</option>
+              <option value="Bonus">Bonus (Pemasukan)</option>
+              <option value="Investasi">Investasi (Pemasukan)</option>
+              <!-- Expense Categories -->
+              <option value="Makanan">Makanan</option>
+              <option value="Transportasi">Transportasi</option>
+              <option value="Belanja">Belanja</option>
+              <option value="Kesehatan">Kesehatan</option>
+              <option value="Pendidikan">Pendidikan</option>
+              <option value="Tagihan">Tagihan</option>
+              <option value="Utilitas">Utilitas</option>
+              <option value="Hiburan">Hiburan</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+
+          <!-- Tanggal -->
+          <div class="form-group">
+            <label for="qa-date" class="form-label">Tanggal Transaksi</label>
+            <input type="date" id="qa-date" class="form-control" required>
+          </div>
+
+          <!-- Catatan -->
+          <div class="form-group">
+            <label for="qa-note" class="form-label">Catatan Tambahan</label>
+            <textarea id="qa-note" class="form-control" rows="2" placeholder="Catatan singkat transaksi..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal__footer">
+          <button type="button" class="btn btn--outline" data-close-modal="quick-action-modal">Batal</button>
+          <button type="submit" class="btn btn--primary">Simpan Transaksi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js" type="module"></script>
+  <script src="dashboard.js" type="module"></script>
+  <script src="dashboard-page.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+@media(max-width:1200px) {
+  :root {
+    --sidebar-width:240px
+  }
+}
+@media(max-width:992px) {
+  :root {
+    --sidebar-width:220px
+  }
+  .app-container {
+    grid-template-columns:var(--sidebar-width)1fr
+  }
+}
+@media(max-width:768px) {
+  :root {
+    --sidebar-width:260px
+  }
+  .app-container {
+    grid-template-columns:1fr;
+    grid-template-areas:"navbar" "main"
+  }
+  .app-sidebar-area {
+    position:fixed;
+    top:0;
+    left:0;
+    bottom:0;
+    width:var(--sidebar-width);
+    transform:translateX(-100%);
+    transition:transform var(--transition-normal);
+    z-index:var(--z-sidebar);
+    box-shadow:none
+  }
+  .app-sidebar-area.active {
+    transform:translateX(0);
+    box-shadow:var(--shadow-xl)
+  }
+  .navbar__toggle-sidebar {
+    display:flex;
+    align-items:center;
+    justify-content:center
+  }
+  .app-navbar-area {
+    grid-area:navbar;
+    width:100%
+  }
+  .app-main-content {
+    padding:var(--spacing-md);
+    height:calc(100vh - var(--navbar-height))
+  }
+  .stats-grid {
+    grid-template-columns:1fr !important;
+    gap:var(--spacing-md)
+  }
+  .dashboard-grid {
+    grid-template-columns:1fr !important
+  }
+  .balance-summary {
+    grid-template-columns:1fr !important;
+    gap:var(--spacing-lg)
+  }
+  .balance-summary-grid {
+    grid-template-columns:repeat(2,1fr)!important
+  }
+  .quick-actions-grid {
+    grid-template-columns:repeat(2,1fr)!important
+  }
+  .dashboard-main-grid {
+    grid-template-columns:1fr !important
+  }
+  .dashboard-left,.dashboard-right {
+    grid-template-columns:1fr
+  }
+  .form-row {
+    grid-template-columns:1fr !important;
+    gap:0
+  }
+  .hero__title {
+    font-size:2.5rem !important
+  }
+  .hero__btns {
+    flex-direction:column;
+    width:100%
+  }
+  .hero__btns .btn {
+    width:100%
+  }
+  .footer__grid {
+    grid-template-columns:1fr !important;
+    gap:var(--spacing-xl)
+  }
+}
+@media(max-width:480px) {
+  :root {
+    --spacing-lg:1rem;
+    --spacing-xl:1.5rem
+  }
+  .navbar__page-title {
+    font-size:1.1rem
+  }
+  .user-menu__name,.user-menu__role {
+    display:none
+  }
+  .user-menu__trigger {
+    padding:var(--spacing-xs)
+  }
+  .btn {
+    padding:var(--spacing-sm)var(--spacing-md)
+  }
+  .greeting-title {
+    font-size:1.75rem
+  }
+  .balance-amount {
+    font-size:1.75rem
+  }
+  .balance-summary-grid {
+    grid-template-columns:1fr !important
+  }
+  .quick-actions-grid {
+    grid-template-columns:2fr 2fr !important
+  }
+  .section-header {
+    flex-direction:column;
+    align-items:flex-start
+  }
+  .chart-period-toggle {
+    width:100%;
+    flex-wrap:wrap
+  }
+}

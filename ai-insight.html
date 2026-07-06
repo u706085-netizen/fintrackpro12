@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI Financial Insights FinTrack Pro - Analisis otomatis kondisi keuangan, penilaian skor kesehatan dana, penasihat anggaran, dan tips penghematan cerdas.">
+  <title>AI Insights | FinTrack Pro</title>
+  
+  <link rel="stylesheet" href="reset.css">
+  <link rel="stylesheet" href="variables.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="sidebar.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="animation.css">
+  <link rel="stylesheet" href="darkmode.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="ai.css">
+  
+  <!-- RemixIcon -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.min.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar Area -->
+    <aside class="app-sidebar-area">
+      <app-sidebar></app-sidebar>
+    </aside>
+
+    <!-- Navbar Area -->
+    <header class="app-navbar-area">
+      <app-navbar></app-navbar>
+    </header>
+
+    <!-- Main Content Panel -->
+    <main class="app-main-content">
+      
+      <!-- AI Assessment Card Overview -->
+      <section class="card fade-in" style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(139, 92, 246, 0.08) 100%); border-color: rgba(99, 102, 241, 0.2);">
+        <div class="flex justify-between align-center flex-wrap gap-md">
+          <div style="max-width: 650px;">
+            <div class="flex align-center gap-sm mb-xs">
+              <span class="badge badge--primary" style="font-size: 0.8rem; text-transform: uppercase;"><i class="ri-brain-line"></i> FinTrack AI Engine v2.6</span>
+              <span id="ai-health-rating" class="badge">-</span>
+            </div>
+            <h2 style="font-size: 1.5rem; font-weight: 700; margin-bottom: var(--spacing-sm);">Analisis Kesehatan Keuangan Anda</h2>
+            <p id="ai-health-description" style="font-size:0.95rem; color:var(--text-secondary);">
+              Menganalisis riwayat transaksi dan target tabungan Anda untuk menghasilkan kesimpulan...
+            </p>
+          </div>
+          <div class="flex align-center gap-sm">
+            <div class="ai-score-card__circle-wrapper" id="health-circle" style="width: 100px; height: 100px; margin-bottom: 0;">
+              <svg class="ai-score-card__svg" viewBox="0 0 100 100">
+                <circle class="ai-score-card__circle-bg" cx="50" cy="50" r="45"></circle>
+                <circle class="ai-score-card__circle-fill" cx="50" cy="50" r="45"></circle>
+              </svg>
+              <div class="ai-score-card__circle-value" style="font-size: 1.25rem;">
+                <strong>0</strong>
+                <span style="font-size:0.6rem;">Skor</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scoring Gauges Grid -->
+      <section class="ai-score-grid">
+        <!-- Cash flow balance -->
+        <article class="card ai-score-card fade-in" id="cashflow-circle">
+          <div class="ai-score-card__circle-wrapper">
+            <svg class="ai-score-card__svg" viewBox="0 0 100 100">
+              <circle class="ai-score-card__circle-bg" cx="50" cy="50" r="45"></circle>
+              <circle class="ai-score-card__circle-fill" cx="50" cy="50" r="45"></circle>
+            </svg>
+            <div class="ai-score-card__circle-value">
+              <strong>0</strong>
+            </div>
+          </div>
+          <span class="ai-score-card__label">Skor Arus Kas</span>
+          <p style="font-size: 0.75rem; color:var(--text-tertiary);">Rasio surplus vs pendapatan</p>
+        </article>
+
+        <!-- Expense Control ratio -->
+        <article class="card ai-score-card fade-in" id="expense-circle">
+          <div class="ai-score-card__circle-wrapper">
+            <svg class="ai-score-card__svg" viewBox="0 0 100 100">
+              <circle class="ai-score-card__circle-bg" cx="50" cy="50" r="45"></circle>
+              <circle class="ai-score-card__circle-fill" cx="50" cy="50" r="45"></circle>
+            </svg>
+            <div class="ai-score-card__circle-value">
+              <strong>0</strong>
+            </div>
+          </div>
+          <span class="ai-score-card__label">Skor Penghematan</span>
+          <p style="font-size: 0.75rem; color:var(--text-tertiary);">Rasio hemat pengeluaran</p>
+        </article>
+
+        <!-- Saving targets speed -->
+        <article class="card ai-score-card fade-in" id="saving-circle">
+          <div class="ai-score-card__circle-wrapper">
+            <svg class="ai-score-card__svg" viewBox="0 0 100 100">
+              <circle class="ai-score-card__circle-bg" cx="50" cy="50" r="45"></circle>
+              <circle class="ai-score-card__circle-fill" cx="50" cy="50" r="45"></circle>
+            </svg>
+            <div class="ai-score-card__circle-value">
+              <strong>0</strong>
+            </div>
+          </div>
+          <span class="ai-score-card__label">Skor Tabungan</span>
+          <p style="font-size: 0.75rem; color:var(--text-tertiary);">Kecepatan penyelesaian goal</p>
+        </article>
+
+        <!-- Budget bounds compliance -->
+        <article class="card ai-score-card fade-in" id="budget-circle">
+          <div class="ai-score-card__circle-wrapper">
+            <svg class="ai-score-card__svg" viewBox="0 0 100 100">
+              <circle class="ai-score-card__circle-bg" cx="50" cy="50" r="45"></circle>
+              <circle class="ai-score-card__circle-fill" cx="50" cy="50" r="45"></circle>
+            </svg>
+            <div class="ai-score-card__circle-value">
+              <strong>0</strong>
+            </div>
+          </div>
+          <span class="ai-score-card__label">Skor Kepatuhan</span>
+          <p style="font-size: 0.75rem; color:var(--text-tertiary);">Kepatuhan batas kategori</p>
+        </article>
+      </section>
+
+      <!-- Advisory Insights list feeds -->
+      <section class="flex flex-col gap-md">
+        <h3 class="fade-in" style="font-size: 1.25rem; font-weight: 700; margin-top: var(--spacing-sm);"><i class="ri-lightbulb-flash-line"></i> Rekomendasi Pintar Untuk Anda</h3>
+        
+        <div class="ai-insights-feed" id="ai-insights-container">
+          <!-- Rendered via JS -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="app.js" type="module"></script>
+  <script src="ai.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+*,*::before,*::after {
+  box-sizing:border-box;
+  margin:0;
+  padding:0
+}
+html {
+  font-size:16px;
+  scroll-behavior:smooth;
+  -webkit-text-size-adjust:100%
+}
+body {
+  min-height:100vh;
+  text-rendering:optimizeSpeed;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale
+}
+h1,h2,h3,h4,h5,h6 {
+  font-weight:inherit;
+  line-height:1.2
+}
+p,table,blockquote,address,pre,iframe,form,figure,dl {
+  margin-bottom:0
+}
+ul,ol {
+  list-style:none
+}
+img,picture,video,canvas,svg {
+  display:block;
+  max-width:100%;
+  height:auto
+}
+input,button,textarea,select {
+  font:inherit;
+  color:inherit;
+  background:transparent;
+  border:none;
+  outline:none
+}
+button,select,input[type="submit"] {
+  cursor:pointer
+}
+a {
+  text-decoration:none;
+  color:inherit
+}
+table {
+  border-collapse:collapse;
+  border-spacing:0;
+  width:100%
+}

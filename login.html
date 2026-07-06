@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Masuk ke akun FinTrack Pro Anda. Smart Personal Finance for Everyone. Catat dan pantau keuangan Anda secara aman.">
+  <title>Masuk | FinTrack Pro</title>
+  
+  <link rel="stylesheet" href="reset.css">
+  <link rel="stylesheet" href="variables.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="animation.css">
+  <link rel="stylesheet" href="darkmode.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="login.css">
+  
+  <!-- RemixIcon -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.min.css">
+</head>
+<body class="auth-layout">
+
+  <main class="auth-card fade-in">
+    <!-- Header -->
+    <div class="auth-card__header">
+      <a href="index.html" class="auth-card__logo">
+        <div class="auth-card__logo-icon">F</div>
+        <span class="auth-card__logo-text">FinTrack</span>
+      </a>
+      <h1 class="auth-card__title">Selamat Datang Kembali</h1>
+      <p class="auth-card__subtitle">Masuk untuk mengelola keuangan cerdas Anda</p>
+    </div>
+
+    <!-- Demo Account Panel -->
+    <div class="demo-accounts">
+      <span class="demo-accounts__title">Akun Uji Coba (Demo Account)</span>
+      <div class="demo-accounts__list">
+        <button class="demo-btn" id="demo-user-btn" type="button">
+          <span>demo@fintrack.com / password123</span>
+          <span class="demo-btn__badge">Gunakan</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Login Form -->
+    <form id="login-form" novalidate>
+      <div class="form-group">
+        <label for="login-email" class="form-label">Alamat Email</label>
+        <input type="email" id="login-email" class="form-control" placeholder="nama@email.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="login-password" class="form-label">Kata Sandi</label>
+        <div class="input-group">
+          <input type="password" id="login-password" class="form-control" placeholder="••••••••" style="padding-left:1rem; padding-right: 2.5rem;" required>
+          <span class="input-group__suffix-btn" id="toggle-password-visibility" role="button" aria-label="Tampilkan Password">
+            <i class="ri-eye-line"></i>
+          </span>
+        </div>
+      </div>
+
+      <div class="auth-row">
+        <label class="form-checkbox">
+          <input type="checkbox" id="remember-me">
+          <span>Ingat Saya</span>
+        </label>
+        <a href="#" class="forgot-link" id="forgot-password-trigger">Lupa Kata Sandi?</a>
+      </div>
+
+      <button type="submit" class="btn btn--primary w-full">Masuk</button>
+    </form>
+
+    <div class="auth-card__footer">
+      Belum memiliki akun? <a href="register.html" class="auth-card__footer-link">Daftar Sekarang</a>
+    </div>
+  </main>
+
+  <script src="error-logger.js"></script>
+  <script src="app.js" type="module"></script>
+  <script src="login-page.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem('fintrack_theme') || 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e) { /* ignore */ }
+    })();
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Riwayat Transaksi FinTrack Pro - Manajemen catatan masuk/keluar lengkap dengan fitur pencarian, penyaringan, pengurutan, dan paginasi data.">
+  <title data-i18n="pageTitleTransaction">Riwayat Transaksi | FinTrack Pro</title>
+  
+  <link rel="stylesheet" href="reset.css">
+  <link rel="stylesheet" href="variables.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="sidebar.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="animation.css">
+  <link rel="stylesheet" href="darkmode.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="transaction.css">
+  
+  <!-- RemixIcon -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.min.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar Area -->
+    <aside class="app-sidebar-area">
+      <app-sidebar></app-sidebar>
+    </aside>
+
+    <!-- Navbar Area -->
+    <header class="app-navbar-area">
+      <app-navbar></app-navbar>
+    </header>
+
+    <!-- Main Content Panel -->
+    <main class="app-main-content">
+      
+      <!-- Filter Bar -->
+      <section class="filter-bar fade-in">
+        <div class="filter-bar__row">
+          <!-- Left: Search and filters -->
+          <div class="filter-bar__group w-full" style="max-width: 800px;">
+            <div class="search-input-wrapper">
+              <i class="ri-search-2-line"></i>
+              <input type="text" id="search-tx" class="form-control" data-i18n-placeholder="transactionSearchPlaceholder" placeholder="Cari catatan atau kategori...">
+            </div>
+            
+            <select id="filter-type" class="form-control" style="max-width: 160px;">
+              <option value="all" data-i18n="transactionFilterAll">Semua Aliran</option>
+                <option value="income" data-i18n="transactionFilterIncome">Pemasukan (+)</option>
+                <option value="expense" data-i18n="transactionFilterExpense">Pengeluaran (-)</option>
+            </select>
+            
+            <select id="filter-category" class="form-control" style="max-width: 180px;">
+              <option value="all">Semua Kategori</option>
+              <option value="Gaji">Gaji</option>
+              <option value="Bonus">Bonus</option>
+              <option value="Investasi">Investasi</option>
+              <option value="Makanan">Makanan</option>
+              <option value="Transportasi">Transportasi</option>
+              <option value="Belanja">Belanja</option>
+              <option value="Kesehatan">Kesehatan</option>
+              <option value="Pendidikan">Pendidikan</option>
+              <option value="Tagihan">Tagihan</option>
+              <option value="Utilitas">Utilitas</option>
+              <option value="Hiburan">Hiburan</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+
+          <!-- Right: Action Button -->
+          <button class="btn btn--primary" data-open-modal="transaction-modal">
+            <i class="ri-add-line"></i> <span data-i18n="transactionActionButton">Catat Transaksi</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Logging Table Card -->
+      <section class="card fade-in" style="padding:0; overflow:hidden;">
+        <div class="table-container">
+          <table class="table">
+            <thead>
+              <tr>
+                <th data-sort="date" style="cursor: pointer;" class="sort-desc" data-i18n="transactionTableDate">Tanggal <i class="ri-arrow-up-down-line" style="font-size:0.8rem;"></i></th>
+                <th data-sort="type" style="cursor: pointer;" data-i18n="transactionTableType">Jenis <i class="ri-arrow-up-down-line" style="font-size:0.8rem;"></i></th>
+                <th data-sort="category" style="cursor: pointer;" data-i18n="transactionTableCategory">Kategori <i class="ri-arrow-up-down-line" style="font-size:0.8rem;"></i></th>
+                <th data-sort="note" style="cursor: pointer;" data-i18n="transactionTableNote">Catatan <i class="ri-arrow-up-down-line" style="font-size:0.8rem;"></i></th>
+                <th data-sort="amount" style="cursor: pointer;" data-i18n="transactionTableAmount">Nominal <i class="ri-arrow-up-down-line" style="font-size:0.8rem;"></i></th>
+                <th data-i18n="transactionTableActions">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="transaction-tbody">
+              <!-- Rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Pagination Footer -->
+      <section class="pagination fade-in" id="pagination-container">
+        <!-- Rendered via JS -->
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Add/Edit Transaction Modal -->
+  <div class="modal-overlay" id="transaction-modal">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 class="modal__title" id="modal-action-title">Tambah Transaksi</h3>
+        <i class="ri-close-line modal__close" data-close-modal="transaction-modal"></i>
+      </div>
+      
+      <form id="transaction-form" novalidate>
+        <div class="modal__body">
+          <!-- Type Tabs -->
+          <div class="form-tab-group">
+            <div class="form-tab-btn" data-type="income">Pemasukan</div>
+            <div class="form-tab-btn active--expense" data-type="expense">Pengeluaran</div>
+          </div>
+          <input type="hidden" id="tx-type" value="expense">
+
+          <!-- Nominal -->
+          <div class="form-group">
+            <label for="tx-amount" class="form-label">Nominal (Rupiah)</label>
+            <div class="input-group">
+              <span class="input-group__prefix">Rp</span>
+              <input type="number" id="tx-amount" class="form-control" placeholder="0" min="1" required>
+            </div>
+          </div>
+
+          <!-- Kategori -->
+          <div class="form-group">
+            <label for="tx-category" class="form-label">Kategori</label>
+            <select id="tx-category" class="form-control" required>
+              <option value="" disabled selected>Pilih Kategori</option>
+              <!-- Income -->
+              <option value="Gaji">Gaji (Pemasukan)</option>
+              <option value="Bonus">Bonus (Pemasukan)</option>
+              <option value="Investasi">Investasi (Pemasukan)</option>
+              <!-- Expense -->
+              <option value="Makanan">Makanan</option>
+              <option value="Transportasi">Transportasi</option>
+              <option value="Belanja">Belanja</option>
+              <option value="Kesehatan">Kesehatan</option>
+              <option value="Pendidikan">Pendidikan</option>
+              <option value="Tagihan">Tagihan</option>
+              <option value="Utilitas">Utilitas</option>
+              <option value="Hiburan">Hiburan</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+
+          <!-- Tanggal -->
+          <div class="form-group">
+            <label for="tx-date" class="form-label">Tanggal Transaksi</label>
+            <input type="date" id="tx-date" class="form-control" required>
+          </div>
+
+          <!-- Catatan -->
+          <div class="form-group">
+            <label for="tx-note" class="form-label">Catatan Tambahan</label>
+            <textarea id="tx-note" class="form-control" rows="3" placeholder="Catatan singkat transaksi..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal__footer">
+          <button type="button" class="btn btn--outline" data-close-modal="transaction-modal">Batal</button>
+          <button type="submit" class="btn btn--primary">Simpan Transaksi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js" type="module"></script>
+  <script src="transaction.js" type="module"></script>
+  <script src="transaction-page.js" type="module"></script>
+</body>
+</html>

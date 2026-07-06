@@ -1,0 +1,126 @@
+.fade-in {
+  animation:fadeIn var(--transition-normal)forwards;
+  opacity:0
+}
+@keyframes fadeIn {
+  from {
+    opacity:0;
+    transform:translateY(10px)
+  }
+  to {
+    opacity:1;
+    transform:translateY(0)
+  }
+}
+.shimmer {
+  background:linear-gradient(90deg,var(--bg-tertiary)25%,var(--border-color)50%,var(--bg-tertiary)75%);
+  background-size:200% 100%;
+  animation:loadingShimmer 1.5s infinite linear
+}
+@keyframes loadingShimmer {
+  0% {
+    background-position:200% 0
+  }
+  100% {
+    background-position:-200% 0
+  }
+}
+.pulse-glow {
+  position:relative
+}
+.pulse-glow::after {
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  bottom:0;
+  border-radius:inherit;
+  box-shadow:0 0 0 0 rgba(var(--primary-rgb),0.4);
+  animation:pulseGlowAnimation 2s infinite cubic-bezier(0.24,0,0.38,1);
+  pointer-events:none
+}
+@keyframes pulseGlowAnimation {
+  0% {
+    box-shadow:0 0 0 0 rgba(var(--primary-rgb),0.4)
+  }
+  70% {
+    box-shadow:0 0 0 10px rgba(var(--primary-rgb),0)
+  }
+  100% {
+    box-shadow:0 0 0 0 rgba(var(--primary-rgb),0)
+  }
+}
+.hover-lift {
+  transition:transform var(--transition-fast),box-shadow var(--transition-fast)
+}
+.hover-lift:hover {
+  transform:translateY(-3px);
+  box-shadow:var(--shadow-lg)
+}
+@keyframes slideInLeft {
+  from {
+    transform:translateX(-100%)
+  }
+  to {
+    transform:translateX(0)
+  }
+}
+@keyframes slideInRight {
+  from {
+    transform:translateX(100%)
+  }
+  to {
+    transform:translateX(0)
+  }
+}
+.toast-msg {
+  position:fixed;
+  bottom:var(--spacing-lg);
+  right:var(--spacing-lg);
+  background-color:var(--bg-secondary);
+  border-left:4px solid var(--primary);
+  box-shadow:var(--shadow-xl);
+  padding:var(--spacing-md)var(--spacing-lg);
+  border-radius:var(--radius-md);
+  z-index:999;
+  display:flex;
+  align-items:center;
+  gap:var(--spacing-sm);
+  animation:toastEntrance 0.3s cubic-bezier(0.16,1,0.3,1)forwards;
+  color:var(--text-primary);
+  font-weight:500;
+  font-size:0.875rem
+}
+.toast-msg--success {
+  border-left-color:var(--success)
+}
+.toast-msg--danger {
+  border-left-color:var(--danger)
+}
+.toast-msg--warning {
+  border-left-color:var(--warning)
+}
+@keyframes toastEntrance {
+  from {
+    transform:translateY(20px)scale(0.9);
+    opacity:0
+  }
+  to {
+    transform:translateY(0)scale(1);
+    opacity:1
+  }
+}
+.toast-msg.exit {
+  animation:toastExit 0.2s cubic-bezier(0.16,1,0.3,1)forwards
+}
+@keyframes toastExit {
+  from {
+    transform:translateY(0)scale(1);
+    opacity:1
+  }
+  to {
+    transform:translateY(10px)scale(0.9);
+    opacity:0
+  }
+}

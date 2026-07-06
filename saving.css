@@ -1,0 +1,76 @@
+.savings-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:var(--spacing-lg)
+}
+.saving-card {
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:220px
+}
+.saving-card__header {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  margin-bottom:var(--spacing-md)
+}
+.saving-card__title-area {
+  display:flex;
+  flex-direction:column
+}
+.saving-card__name {
+  font-size:1.15rem;
+  font-weight:700;
+  color:var(--text-primary)
+}
+.saving-card__deadline {
+  font-size:0.75rem;
+  color:var(--text-tertiary);
+  margin-top:2px
+}
+.saving-card__actions {
+  display:flex;
+  gap:var(--spacing-xs)
+}
+.saving-card__progress-container {
+  margin:var(--spacing-md)0
+}
+.saving-card__progress-stats {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  margin-bottom:var(--spacing-sm)
+}
+.saving-card__percentage {
+  font-size:1.25rem;
+  font-weight:800;
+  color:var(--primary)
+}
+.saving-card__amounts {
+  font-size:0.85rem;
+  color:var(--text-secondary);
+  text-align:right
+}
+.saving-card__amounts span {
+  font-weight:700;
+  color:var(--text-primary)
+}
+.saving-card__footer {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-top:var(--spacing-md);
+  border-top:1px solid var(--border-color);
+  font-size:0.8rem;
+  color:var(--text-secondary)
+}
+.saving-card__days-left {
+  font-weight:600
+}
+.saving-card__status-badge {
+  font-size:0.7rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.05em
+}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pengaturan FinTrack Pro - Ubah mata uang utama, atur notifikasi email, ekspor data transaksi ke CSV, dan bersihkan database akun.">
+  <title>Pengaturan | FinTrack Pro</title>
+  
+  <link rel="stylesheet" href="reset.css">
+  <link rel="stylesheet" href="variables.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="sidebar.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="animation.css">
+  <link rel="stylesheet" href="darkmode.css">
+  <link rel="stylesheet" href="responsive.css">
+  
+  <!-- RemixIcon -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.min.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar Area -->
+    <aside class="app-sidebar-area">
+      <app-sidebar></app-sidebar>
+    </aside>
+
+    <!-- Navbar Area -->
+    <header class="app-navbar-area">
+      <app-navbar></app-navbar>
+    </header>
+
+    <!-- Main Content Panel -->
+    <main class="app-main-content">
+      
+      <div class="dashboard-grid" style="grid-template-columns: 1fr;">
+        <div class="flex flex-col gap-lg" style="max-width: 800px; margin: 0 auto; width:100%;">
+          
+          <!-- Preference Settings Form -->
+          <article class="card fade-in">
+            <h3 id="settings-heading" class="card__title">Preferensi Aplikasi</h3>
+            <p id="settings-subtitle" class="card__subtitle" style="margin-bottom: var(--spacing-lg);">Atur mata uang primer, bahasa operasional, dan notifikasi alert email</p>
+            
+            <form id="settings-pref-form" novalidate>
+              <div class="form-group">
+                <label id="settings-currency-label" for="set-currency" class="form-label">Mata Uang Utama</label>
+                <select id="set-currency" class="form-control" required>
+                  <option value="IDR">Rupiah Indonesia (IDR - Rp)</option>
+                  <option value="USD">Dolar Amerika Serikat (USD - $)</option>
+                  <option value="EUR">Euro Uni Eropa (EUR - €)</option>
+                  <option value="JPY">Yen Jepang (JPY - ¥)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label id="settings-language-label" for="set-lang" class="form-label">Bahasa Aplikasi</label>
+                <select id="set-lang" class="form-control" required>
+                  <option value="id">Bahasa Indonesia (ID)</option>
+                  <option value="en">English (EN)</option>
+                </select>
+              </div>
+
+              <div class="form-group" style="margin-top:var(--spacing-md); margin-bottom: var(--spacing-lg);">
+                <label class="form-checkbox">
+                  <input type="checkbox" id="set-alerts">
+                  <span id="settings-alerts-label">Aktifkan pengingat email otomatis untuk batas limit mingguan</span>
+                </label>
+              </div>
+
+              <button id="settings-save-btn" type="submit" class="btn btn--primary">Simpan Pengaturan</button>
+            </form>
+          </article>
+
+          <!-- Extra Utilities Card (CSV Export / Database Reset) -->
+          <article class="card fade-in">
+            <h3 class="card__title">Utilitas Data & Sistem</h3>
+            <p class="card__subtitle" style="margin-bottom: var(--spacing-lg);">Unduh cadangan transaksi keuangan Anda atau bersihkan data tersimpan</p>
+            
+            <div class="flex flex-col gap-md">
+              <div class="flex justify-between align-center flex-wrap gap-md" style="border-bottom: 1px solid var(--border-color); padding-bottom: var(--spacing-md);">
+                <div style="max-width: 500px;">
+                  <strong id="settings-utils-title" style="display:block; margin-bottom: 2px;">Ekspor Data Transaksi</strong>
+                  <span id="settings-utils-subtitle" style="font-size:0.85rem; color:var(--text-secondary);">Unduh seluruh catatan transaksi keuangan Anda dalam format file CSV (.csv) untuk diolah di Excel atau program lain.</span>
+                </div>
+                <button class="btn btn--outline" id="export-csv-btn">
+                  <i class="ri-download-2-line"></i> <span id="settings-export-btn-text">Ekspor CSV</span>
+                </button>
+              </div>
+              <div class="flex justify-between align-center flex-wrap gap-md">
+                <div style="max-width: 500px;">
+                  <strong class="text-danger" id="settings-reset-title" style="display:block; margin-bottom: 2px;">Reset Database Akun</strong>
+                  <span id="settings-reset-subtitle" style="font-size:0.85rem; color:var(--text-secondary);">Menghapus seluruh catatan transaksi, target tabungan, dan mengembalikan data uji coba (demo) seperti semula. Tindakan ini tidak dapat dibatalkan.</span>
+                </div>
+                <button class="btn btn--danger" id="reset-db-btn">
+                  <i class="ri-delete-bin-3-line"></i> <span id="settings-reset-btn-text">Bersihkan Data</span>
+                </button>
+              </div>
+            </div>
+          </article>
+          
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="app.js" type="module"></script>
+  <script src="settings-page.js" type="module"></script>
+</body>
+</html>

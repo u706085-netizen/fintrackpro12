@@ -1,0 +1,32 @@
+[data-theme="dark"] body {
+  background-color:var(--bg-primary);
+  color:var(--text-primary)
+}
+[data-theme="dark"] .card {
+  box-shadow:0 4px 20px rgba(0,0,0,0.25)
+}
+[data-theme="dark"] .modal-overlay {
+  background-color:rgba(3,7,18,0.8)
+}
+[data-theme="dark"] .table tr:hover td {
+  background-color:rgba(255,255,255,0.02)
+}
+[data-theme="dark"] input::placeholder,[data-theme="dark"] select::placeholder,[data-theme="dark"] textarea::placeholder {
+  color:var(--text-tertiary);
+  opacity:0.6
+}
+[data-theme="dark"] .card--glass {
+  background-color:rgba(18,24,38,0.45);
+  border:1px solid rgba(255,255,255,0.03)
+}
+[data-theme="dark"] .text-success {
+  text-shadow:0 0 10px rgba(16,185,129,0.15)
+}
+[data-theme="dark"] .text-danger {
+  text-shadow:0 0 10px rgba(244,63,94,0.15)
+}
+body,.card,.app-sidebar-area,.app-navbar-area,.btn,.form-control,.table td,.table th,a {
+  transition-property:background-color,border-color,color,fill,stroke,box-shadow;
+  transition-duration:var(--transition-normal);
+  transition-timing-function:cubic-bezier(0.4,0,0.2,1)
+}

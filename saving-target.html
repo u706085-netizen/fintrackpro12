@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manajemen Target Tabungan FinTrack Pro - Tetapkan sasaran nominal, tanggal tenggat, dan pantau perkembangan tabungan secara otomatis dari surplus saldo keuangan Anda.">
+  <title>Target Tabungan | FinTrack Pro</title>
+  
+  <link rel="stylesheet" href="reset.css">
+  <link rel="stylesheet" href="variables.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="sidebar.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="animation.css">
+  <link rel="stylesheet" href="darkmode.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="saving.css">
+  
+  <!-- RemixIcon -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.min.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar Area -->
+    <aside class="app-sidebar-area">
+      <app-sidebar></app-sidebar>
+    </aside>
+
+    <!-- Navbar Area -->
+    <header class="app-navbar-area">
+      <app-navbar></app-navbar>
+    </header>
+
+    <!-- Main Content Panel -->
+    <main class="app-main-content">
+      <!-- Section Header -->
+      <section class="dashboard-header fade-in">
+        <div class="dashboard-header__welcome">
+          <h1 class="dashboard-header__title">Kelola Target Tabungan</h1>
+          <p class="dashboard-header__subtitle">Capai target finansial Anda secara terstruktur dan otomatis.</p>
+        </div>
+        <button class="btn btn--primary" data-open-modal="saving-modal">
+          <i class="ri-add-line"></i> Buat Target Tabungan
+        </button>
+      </section>
+
+      <!-- Saving Targets Cards list -->
+      <section class="savings-grid mb-lg" id="savings-container-list">
+        <!-- Rendered via JS -->
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Add/Edit Savings Target Modal -->
+  <div class="modal-overlay" id="saving-modal">
+    <div class="modal">
+      <div class="modal__header">
+        <h3 class="modal__title" id="saving-modal-title">Buat Target Tabungan</h3>
+        <i class="ri-close-line modal__close" data-close-modal="saving-modal"></i>
+      </div>
+
+      <form id="saving-form" novalidate>
+        <div class="modal__body">
+          <!-- Target Name -->
+          <div class="form-group">
+            <label for="target-name" class="form-label">Nama Target</label>
+            <input type="text" id="target-name" class="form-control" placeholder="Contoh: Beli Laptop Baru, Dana Darurat" required>
+          </div>
+
+          <!-- Target Amount -->
+          <div class="form-group">
+            <label for="target-amount" class="form-label">Target Nominal (Rupiah)</label>
+            <div class="input-group">
+              <span class="input-group__prefix">Rp</span>
+              <input type="number" id="target-amount" class="form-control" placeholder="0" min="1" required>
+            </div>
+          </div>
+
+          <!-- Target Deadline -->
+          <div class="form-group">
+            <label for="target-deadline" class="form-label">Deadline Penyelesaian</label>
+            <input type="date" id="target-deadline" class="form-control" required>
+          </div>
+        </div>
+
+        <div class="modal__footer">
+          <button type="button" class="btn btn--outline" data-close-modal="saving-modal">Batal</button>
+          <button type="submit" class="btn btn--primary">Simpan Target</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js" type="module"></script>
+  <script src="saving.js" type="module"></script>
+  <script src="saving-page.js" type="module"></script>
+</body>
+</html>

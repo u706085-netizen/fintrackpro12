@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Analisis Finansial FinTrack Pro - Visualisasi arus kas bulanan, alokasi pengeluaran berdasarkan kategori, tren kekayaan bersih, dan ringkasan rata-rata.">
+  <title>Analisis Keuangan | FinTrack Pro</title>
+  
+  <link rel="stylesheet" href="reset.css">
+  <link rel="stylesheet" href="variables.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="sidebar.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="animation.css">
+  <link rel="stylesheet" href="darkmode.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="analytics.css">
+  
+  <!-- Chart.js and RemixIcon -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.min.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar Area -->
+    <aside class="app-sidebar-area">
+      <app-sidebar></app-sidebar>
+    </aside>
+
+    <!-- Navbar Area -->
+    <header class="app-navbar-area">
+      <app-navbar></app-navbar>
+    </header>
+
+    <!-- Main Content Panel -->
+    <main class="app-main-content">
+      
+      <!-- 1. Monthly Summary Cards Grid -->
+      <section class="stats-grid">
+        <div class="card stat-card stat-card--primary fade-in">
+          <div class="stat-card__header">
+            <span class="stat-card__title">Total Pemasukan</span>
+            <div class="stat-card__icon">
+              <i class="ri-arrow-down-circle-line"></i>
+            </div>
+          </div>
+          <div class="stat-card__value" id="analytics-total-income">Rp 0</div>
+          <div class="stat-card__meta" id="analytics-income-trend">Semua pemasukan bulan ini</div>
+        </div>
+
+        <div class="card stat-card stat-card--danger fade-in">
+          <div class="stat-card__header">
+            <span class="stat-card__title">Total Pengeluaran</span>
+            <div class="stat-card__icon">
+              <i class="ri-arrow-up-circle-line"></i>
+            </div>
+          </div>
+          <div class="stat-card__value" id="analytics-total-expense">Rp 0</div>
+          <div class="stat-card__meta" id="analytics-expense-trend">Semua pengeluaran bulan ini</div>
+        </div>
+
+        <div class="card stat-card stat-card--success fade-in">
+          <div class="stat-card__header">
+            <span class="stat-card__title">Tabungan (Saving)</span>
+            <div class="stat-card__icon">
+              <i class="ri-piggy-bank-line"></i>
+            </div>
+          </div>
+          <div class="stat-card__value" id="analytics-monthly-saving">Rp 0</div>
+          <div class="stat-card__meta">Sisa setelah pengeluaran</div>
+        </div>
+
+        <div class="card stat-card stat-card--warning fade-in">
+          <div class="stat-card__header">
+            <span class="stat-card__title">Cash Flow</span>
+            <div class="stat-card__icon">
+              <i class="ri-exchange-dollar-line"></i>
+            </div>
+          </div>
+          <div class="stat-card__value" id="analytics-cash-flow">Rp 0</div>
+          <div class="stat-card__meta" id="analytics-cashflow-status">Keseimbangan arus kas</div>
+        </div>
+      </section>
+
+      <!-- 2. Financial Health & Key Metrics Grid -->
+      <section class="analytics-metrics-grid">
+        <!-- Financial Health Score Card -->
+        <article class="card fade-in">
+          <h3 class="card__title">Financial Health Score</h3>
+          <p class="card__subtitle">Kesehatan finansial keseluruhan (0-100)</p>
+          <div class="health-score-container">
+            <svg class="health-score-circle" viewBox="0 0 200 200">
+              <circle cx="100" cy="100" r="90" class="health-score-bg"></circle>
+              <circle cx="100" cy="100" r="90" class="health-score-ring" id="health-score-ring"></circle>
+            </svg>
+            <div class="health-score-content">
+              <div class="health-score-value" id="analytics-health-score">0</div>
+              <div class="health-score-label" id="analytics-health-label">Baik</div>
+            </div>
+          </div>
+          <div class="health-breakdown mt-lg">
+            <div class="breakdown-item">
+              <span class="breakdown-label">Saving Rate</span>
+              <span class="breakdown-value" id="analytics-saving-rate">0%</span>
+            </div>
+            <div class="breakdown-item">
+              <span class="breakdown-label">Expense Ratio</span>
+              <span class="breakdown-value" id="analytics-expense-ratio">0%</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Key Metrics Card -->
+        <article class="card fade-in">
+          <h3 class="card__title">Metrik Utama</h3>
+          <p class="card__subtitle">Ringkasan indikator finansial penting</p>
+          <div class="metrics-list">
+            <div class="metric-item">
+              <div class="metric-icon">
+                <i class="ri-money-dollar-circle-line"></i>
+              </div>
+              <div class="metric-info">
+                <span class="metric-label">Avg Daily Spending</span>
+                <span class="metric-value" id="analytics-daily-spending">Rp 0</span>
+              </div>
+            </div>
+
+            <div class="metric-item">
+              <div class="metric-icon">
+                <i class="ri-money-pound-circle-line"></i>
+              </div>
+              <div class="metric-info">
+                <span class="metric-label">Largest Transaction</span>
+                <span class="metric-value" id="analytics-largest-tx">Rp 0</span>
+              </div>
+            </div>
+
+            <div class="metric-item">
+              <div class="metric-icon">
+                <i class="ri-folder-line"></i>
+              </div>
+              <div class="metric-info">
+                <span class="metric-label">Most Active Category</span>
+                <span class="metric-value" id="analytics-active-category">-</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 3. Charts Section -->
+      <section class="analytics-grid">
+        <!-- Cash flow comparison bar -->
+        <article class="card fade-in">
+          <h3 class="card__title">Income vs Expense Per Bulan</h3>
+          <p class="card__subtitle">Tren perbandingan volume bulanan</p>
+          <div class="chart-wrapper">
+            <canvas id="analytics-flow-chart"></canvas>
+          </div>
+        </article>
+
+        <!-- Category Pie Chart -->
+        <article class="card fade-in">
+          <h3 class="card__title">Pie Chart - Kategori Pengeluaran</h3>
+          <p class="card__subtitle">Distribusi persentase sektor keluar</p>
+          <div class="chart-wrapper">
+            <canvas id="analytics-category-chart"></canvas>
+          </div>
+        </article>
+      </section>
+
+      <!-- 4. Line Chart - Balance Progression -->
+      <section class="card fade-in" style="margin-bottom: var(--spacing-lg);">
+        <h3 class="card__title">Line Chart - Perkembangan Saldo</h3>
+        <p class="card__subtitle">Tren pertumbuhan aset akumulatif berbasis waktu bulanan</p>
+        <div class="chart-wrapper" style="height: 320px;">
+          <canvas id="analytics-trend-chart"></canvas>
+        </div>
+      </section>
+
+      <!-- 5. Top Spending Categories Section -->
+      <section class="split-lists-grid mb-lg">
+        <!-- Left: Top Expense Categories -->
+        <article class="card fade-in">
+          <h3 class="card__title">Top Spending Categories</h3>
+          <p class="card__subtitle">Urut dari terbesar ke terkecil</p>
+          <div class="category-ranking" id="expense-ranking-list">
+            <!-- Rendered via JS -->
+          </div>
+        </article>
+
+        <!-- Right: Top Income Categories -->
+        <article class="card fade-in">
+          <h3 class="card__title">Top Income Categories</h3>
+          <p class="card__subtitle">Urut dari terbesar ke terkecil</p>
+          <div class="category-ranking" id="income-ranking-list">
+            <!-- Rendered via JS -->
+          </div>
+        </article>
+      </section>
+
+      <!-- 6. Monthly Comparison Section -->
+      <section class="card fade-in" style="margin-bottom: var(--spacing-lg);">
+        <h3 class="card__title">Monthly Comparison</h3>
+        <p class="card__subtitle">Bandingkan bulan sekarang dengan bulan sebelumnya</p>
+        <div class="comparison-grid">
+          <div class="comparison-item">
+            <span class="comparison-label">Pemasukan</span>
+            <div class="comparison-row">
+              <div class="comparison-col">
+                <span class="comparison-period">Bulan Ini</span>
+                <span class="comparison-value" id="comparison-income-current">Rp 0</span>
+              </div>
+              <div class="comparison-col">
+                <span class="comparison-period">Bulan Lalu</span>
+                <span class="comparison-value" id="comparison-income-prev">Rp 0</span>
+              </div>
+              <div class="comparison-col">
+                <span class="comparison-trend" id="trend-income">→</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="comparison-item">
+            <span class="comparison-label">Pengeluaran</span>
+            <div class="comparison-row">
+              <div class="comparison-col">
+                <span class="comparison-period">Bulan Ini</span>
+                <span class="comparison-value" id="comparison-expense-current">Rp 0</span>
+              </div>
+              <div class="comparison-col">
+                <span class="comparison-period">Bulan Lalu</span>
+                <span class="comparison-value" id="comparison-expense-prev">Rp 0</span>
+              </div>
+              <div class="comparison-col">
+                <span class="comparison-trend" id="trend-expense">→</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="comparison-item">
+            <span class="comparison-label">Tabungan</span>
+            <div class="comparison-row">
+              <div class="comparison-col">
+                <span class="comparison-period">Bulan Ini</span>
+                <span class="comparison-value" id="comparison-saving-current">Rp 0</span>
+              </div>
+              <div class="comparison-col">
+                <span class="comparison-period">Bulan Lalu</span>
+                <span class="comparison-value" id="comparison-saving-prev">Rp 0</span>
+              </div>
+              <div class="comparison-col">
+                <span class="comparison-trend" id="trend-saving">→</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Insights Section -->
+      <section class="card fade-in">
+        <h3 class="card__title">Smart Insights</h3>
+        <p class="card__subtitle">Analisis otomatis berdasarkan data transaksi Anda</p>
+        <div class="insights-container" id="analytics-insights-list">
+          <!-- Rendered via JS -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="app.js" type="module"></script>
+  <script src="analytics.js" type="module"></script>
+</body>
+</html>

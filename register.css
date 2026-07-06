@@ -1,0 +1,40 @@
+.strength-meter {
+  display:flex;
+  gap:4px;
+  margin-top:var(--spacing-xs);
+  height:4px;
+  width:100%
+}
+.strength-meter__bar {
+  flex:1;
+  height:100%;
+  background-color:var(--border-color);
+  border-radius:var(--radius-full);
+  transition:background-color var(--transition-fast)
+}
+.strength-meter__bar--weak {
+  background-color:var(--danger)
+}
+.strength-meter__bar--medium {
+  background-color:var(--warning)
+}
+.strength-meter__bar--strong {
+  background-color:var(--success)
+}
+.strength-text {
+  font-size:0.75rem;
+  font-weight:500;
+  color:var(--text-tertiary);
+  margin-top:2px
+}
+.terms-label {
+  font-size:0.85rem;
+  color:var(--text-secondary)
+}
+.terms-label a {
+  color:var(--primary);
+  font-weight:500
+}
+.terms-label a:hover {
+  text-decoration:underline
+}

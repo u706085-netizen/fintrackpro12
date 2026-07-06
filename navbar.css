@@ -1,0 +1,178 @@
+app-navbar {
+  display:block;
+  width:100%
+}
+.navbar {
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  height:100%;
+  padding:0 var(--spacing-lg);
+  width:100%;
+  gap:var(--spacing-lg)
+}
+.navbar__left {
+  display:flex;
+  align-items:center;
+  gap:var(--spacing-md)
+}
+.navbar__right {
+  margin-left:auto;
+  display:flex;
+  align-items:center;
+  gap:var(--spacing-lg)
+}
+.navbar__toggle-sidebar {
+  display:none;
+  font-size:1.25rem;
+  color:var(--text-secondary);
+  padding:var(--spacing-sm);
+  border-radius:var(--radius-sm);
+  transition:background-color var(--transition-fast)
+}
+.navbar__toggle-sidebar:hover {
+  background-color:var(--bg-tertiary)
+}
+.navbar__page-title {
+  font-size:1.25rem;
+  font-weight:600;
+  color:var(--text-primary)
+}
+.navbar__right {
+  display:flex;
+  align-items:center;
+  gap:var(--spacing-lg)
+}
+.theme-toggle {
+  background:var(--bg-secondary);
+  border:1px solid var(--border-color);
+  font-size:1.25rem;
+  color:var(--text-secondary);
+  padding:0.8rem;
+  width:44px;
+  height:44px;
+  border-radius:var(--radius-full);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:background-color var(--transition-fast),color var(--transition-fast),transform var(--transition-fast)
+}
+.theme-toggle:hover {
+  background-color:var(--bg-tertiary);
+  color:var(--primary);
+  transform:translateY(-1px)
+}
+.user-menu {
+  position:relative
+}
+.user-menu__trigger {
+  display:flex;
+  align-items:center;
+  gap:var(--spacing-sm);
+  padding:0.5rem 0.85rem;
+  border-radius:var(--radius-full);
+  background-color:var(--bg-secondary);
+  border:1px solid var(--border-color);
+  transition:background-color var(--transition-fast),transform var(--transition-fast),box-shadow var(--transition-fast)
+}
+.user-menu__trigger:hover {
+  background-color:var(--bg-tertiary);
+  transform:translateY(-1px)
+}
+.user-menu__avatar {
+  width:36px;
+  height:36px;
+  border-radius:var(--radius-full);
+  background:linear-gradient(135deg,var(--primary)0%,var(--secondary)100%);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  font-size:0.875rem;
+  box-shadow:var(--shadow-sm)
+}
+.user-menu__info {
+  display:flex;
+  flex-direction:column;
+  text-align:left
+}
+.user-menu__name {
+  font-size:0.875rem;
+  font-weight:600;
+  color:var(--text-primary);
+  line-height:1.2
+}
+.user-menu__role {
+  font-size:0.75rem;
+  color:var(--text-tertiary)
+}
+.user-menu__chevron {
+  font-size:0.75rem;
+  color:var(--text-secondary);
+  transition:transform var(--transition-fast)
+}
+.user-menu__trigger:hover .user-menu__chevron {
+  transform:translateY(1px)
+}
+.user-menu__dropdown {
+  position:absolute;
+  top:calc(100%+var(--spacing-sm));
+  right:0;
+  width:220px;
+  background-color:var(--bg-secondary);
+  border:1px solid var(--border-color);
+  border-radius:var(--radius-md);
+  box-shadow:var(--shadow-lg);
+  padding:var(--spacing-sm)0;
+  display:none;
+  flex-direction:column;
+  z-index:var(--z-modal);
+  transform-origin:top right;
+  animation:dropdownFade var(--transition-fast)
+}
+.user-menu__dropdown.active {
+  display:flex
+}
+.user-menu__dropdown-header {
+  padding:var(--spacing-sm)var(--spacing-md);
+  border-bottom:1px solid var(--border-color);
+  margin-bottom:var(--spacing-xs)
+}
+.user-menu__dropdown-email {
+  font-size:0.75rem;
+  color:var(--text-tertiary);
+  word-break:break-all
+}
+.user-menu__dropdown-item {
+  display:flex;
+  align-items:center;
+  gap:var(--spacing-sm);
+  padding:var(--spacing-sm)var(--spacing-md);
+  font-size:0.875rem;
+  color:var(--text-secondary);
+  transition:background-color var(--transition-fast),color var(--transition-fast)
+}
+.user-menu__dropdown-item:hover {
+  background-color:var(--bg-tertiary);
+  color:var(--primary)
+}
+.user-menu__dropdown-item--logout {
+  color:var(--danger);
+  border-top:1px solid var(--border-color);
+  margin-top:var(--spacing-xs)
+}
+.user-menu__dropdown-item--logout:hover {
+  background-color:rgba(244,63,94,0.08);
+  color:var(--danger)
+}
+@keyframes dropdownFade {
+  from {
+    opacity:0;
+    transform:scale(0.95)translateY(-5px)
+  }
+  to {
+    opacity:1;
+    transform:scale(1)translateY(0)
+  }
+}

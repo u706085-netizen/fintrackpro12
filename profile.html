@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Profil Pengguna FinTrack Pro - Perbarui nama lengkap Anda, ubah alamat email, dan ganti kata sandi akun secara aman.">
+  <title>Profil Saya | FinTrack Pro</title>
+  
+  <link rel="stylesheet" href="reset.css">
+  <link rel="stylesheet" href="variables.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="sidebar.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="animation.css">
+  <link rel="stylesheet" href="darkmode.css">
+  <link rel="stylesheet" href="responsive.css">
+  
+  <!-- RemixIcon -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.min.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar Area -->
+    <aside class="app-sidebar-area">
+      <app-sidebar></app-sidebar>
+    </aside>
+
+    <!-- Navbar Area -->
+    <header class="app-navbar-area">
+      <app-navbar></app-navbar>
+    </header>
+
+    <!-- Main Content Panel -->
+    <main class="app-main-content">
+      
+      <div class="dashboard-grid">
+        <!-- Left: Avatar overview card -->
+        <article class="card text-center fade-in" style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding: var(--spacing-2xl);">
+          <div id="profile-avatar" style="width: 100px; height: 100px; border-radius: var(--radius-full); background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: 800; margin-bottom: var(--spacing-md); box-shadow: var(--shadow-lg);">
+            A
+          </div>
+          <h2 id="profile-name-display" style="font-size: 1.5rem; font-weight: 700; margin-bottom: 2px;">Alex</h2>
+          <span class="badge badge--success" style="margin-bottom: var(--spacing-md);">MEMBER PRO</span>
+          <p id="profile-email-display" style="font-size:0.875rem; color:var(--text-tertiary); margin-bottom: var(--spacing-lg);">demo@fintrack.com</p>
+          
+          <button class="btn btn--outline btn--sm" id="upload-avatar-btn">
+            <i class="ri-image-edit-line"></i> Ubah Foto Profil
+          </button>
+        </article>
+
+        <!-- Right: Settings fields form -->
+        <div class="flex flex-col gap-lg">
+          <!-- Information Form -->
+          <article class="card fade-in">
+            <h3 class="card__title">Informasi Pribadi</h3>
+            <p class="card__subtitle" style="margin-bottom: var(--spacing-lg);">Perbarui detail nama dan alamat email akun Anda</p>
+            
+            <form id="profile-info-form" novalidate>
+              <div class="form-group">
+                <label for="prof-name" class="form-label">Nama Lengkap</label>
+                <input type="text" id="prof-name" class="form-control" placeholder="Nama Lengkap" required>
+              </div>
+
+              <div class="form-group">
+                <label for="prof-email" class="form-label">Alamat Email</label>
+                <input type="email" id="prof-email" class="form-control" placeholder="nama@email.com" required>
+              </div>
+
+              <button type="submit" class="btn btn--primary" style="margin-top:var(--spacing-sm);">Simpan Perubahan</button>
+            </form>
+          </article>
+
+          <!-- Security form -->
+          <article class="card fade-in">
+            <h3 class="card__title">Keamanan & Sandi</h3>
+            <p class="card__subtitle" style="margin-bottom: var(--spacing-lg);">Ubah kata sandi login untuk keamanan ekstra</p>
+            
+            <form id="profile-security-form" novalidate>
+              <div class="form-group">
+                <label for="prof-pass-curr" class="form-label">Kata Sandi Saat Ini</label>
+                <input type="password" id="prof-pass-curr" class="form-control" placeholder="••••••••" required>
+              </div>
+
+              <div class="form-group">
+                <label for="prof-pass-new" class="form-label">Kata Sandi Baru</label>
+                <input type="password" id="prof-pass-new" class="form-control" placeholder="Minimal 8 karakter" required>
+              </div>
+
+              <div class="form-group">
+                <label for="prof-pass-conf" class="form-label">Konfirmasi Kata Sandi Baru</label>
+                <input type="password" id="prof-pass-conf" class="form-control" placeholder="Ulangi kata sandi baru" required>
+              </div>
+
+              <button type="submit" class="btn btn--secondary" style="margin-top:var(--spacing-sm);">Ubah Kata Sandi</button>
+            </form>
+          </article>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="app.js" type="module"></script>
+  <script src="profile-page.js" type="module"></script>
+</body>
+</html>
+</script>
+</body>
+</html>

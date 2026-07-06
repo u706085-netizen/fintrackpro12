@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Daftar akun FinTrack Pro baru. Mulai langkah finansial sehat Anda sekarang. Smart Personal Finance for Everyone.">
+  <title>Daftar | FinTrack Pro</title>
+  
+  <link rel="stylesheet" href="reset.css">
+  <link rel="stylesheet" href="variables.css">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="animation.css">
+  <link rel="stylesheet" href="darkmode.css">
+  <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="login.css">
+  <link rel="stylesheet" href="register.css">
+  
+  <!-- RemixIcon -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.min.css">
+</head>
+<body class="auth-layout">
+
+  <main class="auth-card fade-in" style="max-width: 480px;">
+    <!-- Header -->
+    <div class="auth-card__header">
+      <a href="index.html" class="auth-card__logo">
+        <div class="auth-card__logo-icon">F</div>
+        <span class="auth-card__logo-text">FinTrack</span>
+      </a>
+      <h1 class="auth-card__title">Daftar Akun Baru</h1>
+      <p class="auth-card__subtitle">Mulai catat keuangan cerdas Anda hari ini</p>
+    </div>
+
+    <!-- Register Form -->
+    <form id="register-form" novalidate>
+      <div class="form-group">
+        <label for="reg-name" class="form-label">Nama Lengkap</label>
+        <input type="text" id="reg-name" class="form-control" placeholder="Masukkan nama lengkap Anda" required>
+      </div>
+
+      <div class="form-group">
+        <label for="reg-email" class="form-label">Alamat Email</label>
+        <input type="email" id="reg-email" class="form-control" placeholder="nama@email.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="reg-password" class="form-label">Kata Sandi</label>
+        <div class="input-group">
+          <input type="password" id="reg-password" class="form-control" placeholder="Minimal 8 karakter" style="padding-left: 1rem; padding-right: 2.5rem;" required>
+          <span class="input-group__suffix-btn" id="toggle-reg-password" role="button" aria-label="Tampilkan Password">
+            <i class="ri-eye-line"></i>
+          </span>
+        </div>
+        <!-- Password Strength Meter -->
+        <div class="strength-meter" id="strength-meter">
+          <div class="strength-meter__bar" id="bar-1"></div>
+          <div class="strength-meter__bar" id="bar-2"></div>
+          <div class="strength-meter__bar" id="bar-3"></div>
+        </div>
+        <span class="strength-text" id="strength-text">Kekuatan password: -</span>
+      </div>
+
+      <div class="form-group">
+        <label for="reg-confirm" class="form-label">Konfirmasi Kata Sandi</label>
+        <input type="password" id="reg-confirm" class="form-control" placeholder="Ulangi kata sandi" required>
+      </div>
+
+      <div class="auth-row" style="margin-top: var(--spacing-md);">
+        <label class="form-checkbox">
+          <input type="checkbox" id="accept-terms" required>
+          <span class="terms-label">Saya menyetujui <a href="#">Syarat & Ketentuan</a> dan <a href="#">Kebijakan Privasi</a></span>
+        </label>
+      </div>
+
+      <button type="submit" class="btn btn--primary w-full">Daftar Akun</button>
+    </form>
+
+    <div class="auth-card__footer">
+      Sudah memiliki akun? <a href="login.html" class="auth-card__footer-link">Masuk Ke Akun</a>
+    </div>
+  </main>
+
+  <script src="app.js" type="module"></script>
+  <script src="error-logger.js"></script>
+  <script src="register-page.js" type="module"></script>
+</body>
+</html>
